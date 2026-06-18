@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hero Power Finder</title>
+</head>
+<body>
+
+<h2>Hero Power Finder</h2>
+
+<input type="text" id="heroName" placeholder="Enter Hero Name">
+<button onclick="findPower()">Find Power</button>
+
+<h3 id="result"></h3>
+
+<script>
+    async function findPower() {
+
+        const response =
+            await fetch("http://localhost:8080/heroes");
+
+        const heroes = await response.json();
+
+        let name = document.getElementById("heroName").value;
+
+        for(let i = 0; i < heroes.length; i++) {
+
+            if(heroes[i].name.toLowerCase() === name.toLowerCase()) {
+
+                document.getElementById("result").innerHTML =
+                    "Power: " + heroes[i].power;
+
+                return;
+            }
+        }
+
+        document.getElementById("result").innerHTML =
+            "Hero not found";
+    }
+</script>
+
+</body>
+</html>
